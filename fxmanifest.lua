@@ -8,19 +8,17 @@ version '1.0.0'
 whip_updates 'WHIPFX/whip_media_clothing_female'   -- whip_core checks this repository's releases for a newer version
 lua54 'yes'
 
--- A MEDIA PACK: whip's pictures, videos and map live apart from whip_core, one pack per category, so a change to one
--- is downloaded again for that pack alone (whip_media_clothing_male/fxmanifest.lua says why). whip_core's
--- shared/assets_index.lua (whip_core/dev/assets_index.mjs) says which pack holds what.
-whip_media_pack 'yes'   -- how whip_core's dev tools find the packs, wherever they are in the resources folder
+-- a whip media pack: starts before or after whip_core, in any order
+whip_media_pack 'yes'   -- how whip_core's tools find this pack
 
--- Saves pictures for whip_core: the same file in every media pack. Server only.
+-- saves pictures for whip_core
 server_script 'server.lua'
 
 files {
-    -- The character editor's clothing pictures for the female freemode body, named as the male body's in
-    -- whip_media_clothing_male (which also has the .bat that rebuilds the list of which items have one):
+    -- the character editor's clothing pictures for the female body, named as in whip_media_clothing_male:
     --     img/clothing/female/<slot>/female_<slot no.>_<collection>_<item>_<colour>.webp
-    -- One line per folder (a `*` in a folder name matches nothing).
+    -- after changing them, run "Rebuild clothing picture list.bat" in whip_media_clothing_male
+    -- one line per folder
     'img/clothing/female/00_head/*.webp',
     'img/clothing/female/01_masks/*.webp',
     'img/clothing/female/02_hair/*.webp',
